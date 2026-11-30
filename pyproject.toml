@@ -27,4 +27,5 @@ dependencies = [
     "transformers==5.14.1",
     "stopwordsiso>=0.7.1",
     "matplotlib>=3.11.2",
+    "statsmodels>=0.15.0",
 ]
