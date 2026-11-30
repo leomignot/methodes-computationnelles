@@ -86,8 +86,8 @@ fig_histo.add_vline(
     line_color="#dd1019",
     line_width=2,
     annotation_text=f"Moyenne : ${mean_income:,.0f}".replace(",", " "),
-    annotation_position="top left",
-    annotation_yshift=20,  # décale vers le haut
+    annotation_position="top",  # try right, left, top, bottom, top left, etc.
+    # annotation_yshift=20,  # décale vers le haut
 )
 
 fig_histo.add_vline(
@@ -96,8 +96,8 @@ fig_histo.add_vline(
     line_color="#1e8449",
     line_width=2,
     annotation_text=f"Médiane : ${median_income:,.0f}".replace(",", " "),
-    annotation_position="top right",
-    annotation_yshift=-20,  # décale vers le bas
+    annotation_position="top",  # try right, left, top, bottom, top left, etc.
+    # annotation_yshift=-20,  # décale vers le bas
 )
 
 fig_histo.show()
@@ -174,7 +174,7 @@ data_summary = pd.DataFrame(
     {
         "Genre (Homme)": [df[df["female"] == 0]["annual_income"].mean()],
         "Genre (Femme)": [df[df["female"] == 1]["annual_income"].mean()],
-        "Emploi (Chômage)": [df[df["employed"] == 0]["annual_income"].mean()],
+        "Emploi (Sans emploi)": [df[df["employed"] == 0]["annual_income"].mean()],
         "Emploi (Travail)": [df[df["employed"] == 1]["annual_income"].mean()],
         "Mariage (Non)": [df[df["married"] == 0]["annual_income"].mean()],
         "Mariage (Oui)": [df[df["married"] == 1]["annual_income"].mean()],
@@ -267,7 +267,7 @@ fig.add_trace(
 employment_means = df.groupby("employed")["annual_income"].mean()
 fig.add_trace(
     go.Bar(
-        x=["Chômage", "Emploi"],
+        x=["Sans emploi", "Emploi"],
         y=employment_means.values,
         marker_color=["#E74C3C", "#1E8449"],
         name="Revenu moyen",
@@ -291,19 +291,28 @@ fig.add_trace(
     col=1,
 )
 
-# Age vs Revenu (scatter)
+# Age vs Revenu (box plot par groupe d'âge)
+# Créer des groupes d'âge
+labels_groupe_age = ["18-25", "26-35", "36-45", "46-55", "56-65", "65+"]
+df["age_group"] = pd.cut(
+    df["age"],
+    bins=[0, 25, 35, 45, 55, 65, 100],
+    labels=labels_groupe_age
+)
+
 fig.add_trace(
-    go.Scatter(
-        x=df["age"],
+    go.Box(
+        x=df["age_group"],
         y=df["annual_income"],
-        mode="markers",
-        marker=dict(color="#dd1019", size=5, opacity=0.4),
-        name="Foyers",
+        name="Distribution de revenu",
+        marker=dict(color="#dd1019"),
+        boxmean='sd',  # Affiche moyenne et écart-type
         hovertemplate="Âge: %{x}<br>Revenu: $%{y:,.0f}<extra></extra>",
     ),
     row=2,
     col=2,
 )
+fig.update_xaxes(categoryorder="array", categoryarray=labels_groupe_age)
 
 # Mettre à jour les axes
 fig.update_yaxes(tickformat="$,.0f", row=1, col=1)
