@@ -459,12 +459,17 @@ plt.show()
 # Les Odds Ratios s'interprètent « toutes choses égales par ailleurs ».
 
 # %%
+# NOTE : educ n'est en vrai pas une variable continue linéaire,
+# il faudrait la passer en variable catégorielle (dummies) pour un modèle plus correct.
+# Mais on va rester simple pour l'instant. (exemple avec plus bas)
+
+# %%
 # Modèle avec plusieurs prédicteurs
 formula_logit_full = "vote_harris ~ ideology + age + sex + educ"
 logit_model_full = smf.logit(formula=formula_logit_full, data=two_party).fit()
 
 print("\n" + "=" * 70)
-print("RÉGRESSION LOGISTIQUE COMPLÈTE : Vote ~ Idéologie + Age + Female + Educ")
+print("RÉGRESSION LOGISTIQUE COMPLÈTE : Vote ~ Idéologie + Age + Sex + Educ")
 print("=" * 70)
 print(logit_model_full.summary())
 
@@ -535,7 +540,7 @@ for idx, row in profiles_logit.iterrows():
 
 # Modèle avec plusieurs prédicteurs
 formula_logit_full = (
-    'vote_harris ~ ideology + age + C(sex, Treatment(reference="Male")) + educ'
+    'vote_harris ~ ideology + age + C(sex, Treatment(reference="Male")) + C(educ)'
 )
 logit_model_full = smf.logit(formula=formula_logit_full, data=two_party).fit()
 
@@ -558,6 +563,21 @@ or_full = pd.DataFrame(
 )
 
 print(or_full.round(3))
+
+# %%
+# NOTE :
+# Modèle numérique : educ: 0.3445  (p = 0.000)
+# 1 coefficient unique pour educ
+# Assume : chaque point d'éducation = même effet (+0.3445 log-odds)
+# Relation LINÉAIRE forcée
+
+# Modèle CATÉGORIEL (C(educ))
+# 4 coefficients distincts (niveau 1 = référence)
+# Chaque niveau a son propre effet
+# Montre l'effet NON-linéaire (et seuils significativité)
+
+# %% [markdown]
+# ## Test autre bibliothèque
 
 # %%
 # #!pip install -U pyshs
