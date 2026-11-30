@@ -28,4 +28,5 @@ dependencies = [
     "stopwordsiso>=0.7.1",
     "matplotlib>=3.11.2",
     "statsmodels>=0.15.0",
+    "patsy>=1.0.3",
 ]
