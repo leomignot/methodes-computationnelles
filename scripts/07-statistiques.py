@@ -332,9 +332,7 @@ df.columns = ["vote_int", "age", "sex", "educ", "ideology"]
 
 # Nettoyage
 df = df[
-    (df["age"] >= 18) & 
-    (df["ideology"].between(1, 7)) &
-    (df["educ"].between(1, 5))
+    (df["age"] >= 18) & (df["ideology"].between(1, 7)) & (df["educ"].between(1, 5))
 ].copy()
 
 # Recoder sex en Male/Female
@@ -385,11 +383,13 @@ print(logit_model_simple.summary2())
 
 # %%
 # Calculer les Odds Ratios et les p-values
-or_simple = pd.DataFrame({
-    "Log-Odds (β)": logit_model_simple.params,
-    "Odds Ratio (e^β)": np.exp(logit_model_simple.params),
-    "p-value": logit_model_simple.pvalues,
-})
+or_simple = pd.DataFrame(
+    {
+        "Log-Odds (β)": logit_model_simple.params,
+        "Odds Ratio (e^β)": np.exp(logit_model_simple.params),
+        "p-value": logit_model_simple.pvalues,
+    }
+)
 
 print("\n" + "=" * 70)
 print("ODDS RATIOS")
@@ -397,9 +397,11 @@ print("=" * 70)
 print(or_simple.round(3))
 print()
 print("Interprétation de 'ideology' :")
-ideo_or = np.exp(logit_model_simple.params['ideology'])
+ideo_or = np.exp(logit_model_simple.params["ideology"])
 ideo_pct = (ideo_or - 1) * 100
-print(f"  Chaque point plus conservateur (idéo+1) multiplie les odds Harris par {ideo_or:.3f}")
+print(
+    f"  Chaque point plus conservateur (idéo+1) multiplie les odds Harris par {ideo_or:.3f}"
+)
 print(f"  Soit une baisse de {-ideo_pct:.2f}% de chances de voter Harris")
 
 # %% [markdown]
@@ -437,8 +439,11 @@ ax.axhline(y=0.5, color="gray", linestyle="--", alpha=0.5, label="Seuil 50%")
 
 ax.set_xlabel("Idéologie (1=Libéral, 7=Conservateur)")
 ax.set_ylabel("P(Vote pour Harris)")
-ax.set_title("Courbe S : Probabilité de voter Harris selon l'idéologie (ANES 2024)", 
-             fontsize=13, fontweight="bold")
+ax.set_title(
+    "Courbe S : Probabilité de voter Harris selon l'idéologie (ANES 2024)",
+    fontsize=13,
+    fontweight="bold",
+)
 ax.set_ylim([0, 1])
 ax.set_xlim([1, 7])
 ax.grid(alpha=0.3)
@@ -468,11 +473,13 @@ print("\n" + "=" * 70)
 print("ODDS RATIOS (Toutes choses égales par ailleurs)")
 print("=" * 70)
 
-or_full = pd.DataFrame({
-    "Log-Odds (β)": logit_model_full.params,
-    "Odds Ratio (e^β)": np.exp(logit_model_full.params),
-    "p-value": logit_model_full.pvalues,
-})
+or_full = pd.DataFrame(
+    {
+        "Log-Odds (β)": logit_model_full.params,
+        "Odds Ratio (e^β)": np.exp(logit_model_full.params),
+        "p-value": logit_model_full.pvalues,
+    }
+)
 
 print(or_full.round(3))
 
@@ -483,29 +490,31 @@ print(or_full.round(3))
 
 # %%
 # Profils d'exemple
-profiles_logit = pd.DataFrame([
-    {
-        "ideology": 2,
-        "age": 35,
-        "sex": "Male",
-        "educ": 4,
-        "name": "Homme progressiste, 35 ans, BAC+2"
-    },
-    {
-        "ideology": 4,
-        "age": 50,
-        "sex": "Female",
-        "educ": 3,
-        "name": "Femme centriste, 50 ans, BAC"
-    },
-    {
-        "ideology": 6,
-        "age": 65,
-        "sex": "Male",
-        "educ": 5,
-        "name": "Homme conservateur, 65 ans, licence+"
-    },
-])
+profiles_logit = pd.DataFrame(
+    [
+        {
+            "ideology": 2,
+            "age": 35,
+            "sex": "Male",
+            "educ": 4,
+            "name": "Homme progressiste, 35 ans, BAC+2",
+        },
+        {
+            "ideology": 4,
+            "age": 50,
+            "sex": "Female",
+            "educ": 3,
+            "name": "Femme centriste, 50 ans, BAC",
+        },
+        {
+            "ideology": 6,
+            "age": 65,
+            "sex": "Male",
+            "educ": 5,
+            "name": "Homme conservateur, 65 ans, licence+",
+        },
+    ]
+)
 
 # Prédire les probabilités
 probs = logit_model_full.predict(profiles_logit)
@@ -526,8 +535,7 @@ for idx, row in profiles_logit.iterrows():
 
 # Modèle avec plusieurs prédicteurs
 formula_logit_full = (
-    'vote_harris ~ ideology + age '
-    '+ C(sex, Treatment(reference="Male")) + educ'
+    'vote_harris ~ ideology + age + C(sex, Treatment(reference="Male")) + educ'
 )
 logit_model_full = smf.logit(formula=formula_logit_full, data=two_party).fit()
 
@@ -541,10 +549,39 @@ print("\n" + "=" * 70)
 print("ODDS RATIOS (Toutes choses égales par ailleurs)")
 print("=" * 70)
 
-or_full = pd.DataFrame({
-    "Log-Odds (β)": logit_model_full.params,
-    "Odds Ratio (e^β)": np.exp(logit_model_full.params),
-    "p-value": logit_model_full.pvalues,
-})
+or_full = pd.DataFrame(
+    {
+        "Log-Odds (β)": logit_model_full.params,
+        "Odds Ratio (e^β)": np.exp(logit_model_full.params),
+        "p-value": logit_model_full.pvalues,
+    }
+)
 
 print(or_full.round(3))
+
+# %%
+# #!pip install -U pyshs
+
+# %%
+import pyshs
+
+# %%
+pyshs.regression_logistique(
+    two_party,
+    "vote_harris",
+    ["ideology"],
+)
+
+# %%
+res = pyshs.regression_logistique(
+    two_party,
+    "vote_harris",
+    ["ideology", "age", "sex", "educ"],
+)
+res
+
+
+# %%
+print(res)
+
+# %%
