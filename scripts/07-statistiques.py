@@ -6,7 +6,7 @@
 # - Apprendre à réaliser et interpréter des analyse bi et multivariées
 # - Jeter un œil aux regressions (coucou V.T.) linéaires et logistiques
 #
-# Cas d'application : comprendre les déterminants du revenu annuel (inégalités économiques)
+# Cas d'application : comprendre les déterminants du 1/ revenu annuel (inégalités économiques) ; 2/ vote Harris
 #
 # Inspiration :
 # - Session CUSO2025 (notamment séance 5) : https://github.com/pyshs/cuso2025/tree/main
@@ -238,7 +238,7 @@ print(
 )
 
 # %% [markdown]
-# ### Prédictions : cas contrefactuels (Profils A, B, C)
+# ### Prédictions (Profils A, B, C)
 
 # %%
 # Profil A : Homme, majorité, 14 ans d'études, employé, marié, 52 ans
@@ -288,9 +288,9 @@ print(f"Profil A (Homme, Majorité) : ${pred_a:,.0f} / an")
 # **Pourquoi ?**
 #
 # En sciences sociales et politique, beaucoup de questions importantes concernent des variables catégorielles, des **résultats binaires** ou ordinaux :
-# - **Vote** : Candidate A vs B ← *Exemple d'aujourd'hui*
+# - **Vote** : Candidat A vs B
 # - Participation politique (oui/non)
-# - Approbation présidentielle (d'accord/pas d'accord)
+# - Approbation présidentielle (d'accord/pas d'accord) -> possible cas ordinal si plus précis
 # - Affiliation partisane (Dem/Rep)
 #
 # **Pourquoi pas une régression linéaire classique (OLS) ?**
@@ -300,16 +300,16 @@ print(f"Profil A (Homme, Majorité) : ${pred_a:,.0f} / an")
 #
 # **Solution** : Régression Logistique (GLM avec fonction logit)
 # - Garantit prédictions entre 0 et 1
-# - Interprétation en termes d'**Odds Ratios** (OU)
+# - Interprétation en termes d'**Odds Ratios** (OR)
 # - Courbe en S caractéristique (S-curve)
 
 # %% [markdown]
 # ### Données : ANES 2024 - Vote Presidential
 #
 # **Cas d'application** : Prédire le vote pour Harris vs Trump selon :
-# - `ideology` : placement idéologique (1=Extrême gauche, 7=Extrême droite)
+# - `ideology` : placement idéologique (1=libéral, 7=conservateur)
 # - `age` : âge du répondant
-# - `female` : indicateur femme (0/1)
+# - `sex` : indicateur femme/homme
 # - `educ` : niveau d'éducation (1-5)
 
 # %%
@@ -347,14 +347,14 @@ two_party
 # %% [markdown]
 # ### Modèle logistique simple : Vote ~ Idéologie
 #
-# **Formule pédagogique** :
+# **Formule** :
 # ```
 # log-odds(Harris) = β₀ + β₁ × idéologie
 # P(Harris=1) = 1 / (1 + e^(-(β₀ + β₁ × idéologie)))
 # ```
 #
 # **Interprétation attendue** :
-# - β₁ **négatif** : idéologie → conservatism → moins de chances Harris
+# - β₁ **négatif** : idéologie > conservatism > moins de chances Harris
 # - Exponentiated : OR = e^β₁ < 1 (odds multiplicateur < 1)
 
 # %%
@@ -378,7 +378,7 @@ print(logit_model_simple.summary2())
 # **Interprétation** :
 # - OR = 1.0 : Pas d'effet
 # - OR > 1.0 : Augmente la probabilité
-# - OR < 1.0 : Diminue la probabilité ← *Cas ici (idéologie)*
+# - OR < 1.0 : Diminue la probabilité
 # - Formule de % : (OR - 1) × 100% = % de changement en odds
 
 # %%
@@ -583,5 +583,3 @@ res
 
 # %%
 print(res)
-
-# %%
