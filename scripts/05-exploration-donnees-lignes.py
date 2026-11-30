@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Filtrer des données et explorer les relations
 #
-# **Objectif d'apprentissage :**
+# **Objectifs d'apprentissage :**
 # - Apprendre à filtrer des observations
 # - Apprendre à comparer des relations
 # - Apprendre à synthétiser des relations

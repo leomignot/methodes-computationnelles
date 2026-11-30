@@ -2,7 +2,7 @@
 # # Gestion des données
 # ## Recodage et création de variables
 #
-# **Objectif pédagogique :** 
+# **Objectifs d'apprentissage :** 
 # - Apprendre à recoder et à créer des variables
 # - Découvrir les fonctions `.replace()` et `pd.cut()`
 # - Apprendre à comparer des variables
