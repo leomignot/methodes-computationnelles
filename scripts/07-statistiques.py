@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Statistiques
 #
-# **Objectifs d'apprentissage :** 
+# **Objectifs d'apprentissage :**
 # - Découvrir les principales bibliothèques d'analyse statistique
 # - Apprendre à réaliser et interpréter des analyse bi et multivariées
 # - Jeter un œil aux regressions (coucou V.T.) linéaires et logistiques
@@ -108,7 +108,7 @@ print(f"  Significatif : {'Oui ***' if p < 0.001 else 'Non'}")
 # À la hache : l'ANOVA teste si les moyennes de plusieurs groupes sont différentes.
 # Si p < 0.05, oui.
 
-# F : Variation entre groupe / Variation dans le groupe (ie inter vs intra)
+# F : Variation entre groupes / Variation dans le groupe (ie inter vs intra)
 # F ≈ 1 -> similaires.
 
 # %%
@@ -180,7 +180,9 @@ display(
 # Test Chi-deux
 stat, p, dof, expected = chi2_contingency(pd.crosstab(df["employed"], df["married"]))
 print(f"Test Chi-deux : X² = {stat:.2f}, p = {p:.2e}, (ie p = {p:.5f})")
-print(f"Significatif : {'Oui ***' if p < 0.001 else 'Non'}")
+print(
+    f"Significatif : {'Oui ***' if p < 0.001 else 'Oui **' if p < 0.01 else 'Oui *' if p < 0.05 else 'Non'}"
+)
 
 # %% [markdown]
 # ## 4. Regression linéaire
