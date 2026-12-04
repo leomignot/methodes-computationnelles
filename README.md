@@ -16,7 +16,7 @@ Ce repo contient les supports pour le cours de Méthodes Computationnelles 4A - 
 | Séance 4 | [Charger et explorer des données](https://githubtocolab.com/leomignot/methodes-computationnelles/blob/main/notebooks/04-exploration-donnees-colonnes.ipynb) | | |
 | Séance 5 | [Filtrer et analyser des données](https://githubtocolab.com/leomignot/methodes-computationnelles/blob/main/notebooks/05-exploration-donnees-lignes.ipynb) | :notebook: GP2 | |
 | Séance 6 | [Recoder et créer des variables](https://githubtocolab.com/leomignot/methodes-computationnelles/blob/main/notebooks/06-recodage-creation-variables.ipynb) | | |
-| Séance 7 | [Statistiques et Visualisations I](https://githubtocolab.com/leomignot/methodes-computationnelles/blob/main/notebooks/07-statistiques.ipynb) | :notebook: GP3 | :dart: [Stats desc](https://githubtocolab.com/leomignot/methodes-computationnelles/blob/main/milestones/notebooks/milestone-stat-desc.ipynb). |
+| Séance 7 | [Statistiques et Visualisations I](https://githubtocolab.com/leomignot/methodes-computationnelles/blob/main/notebooks/07-statistiques.ipynb) | :notebook: GP3 | :dart: [Stats desc](https://githubtocolab.com/leomignot/methodes-computationnelles/blob/main/milestones/milestone-stat-desc.ipynb). |
 | Séance 8 | [Statistiques et Visualisations II](https://githubtocolab.com/leomignot/methodes-computationnelles/blob/main/notebooks/08-visualisations-plotly.ipynb) | | |
 | Séance 9 | Collecter des données sur le Web (web scraping) | :notebook: GP4 | :dart: Visualisation |
 | Séance 10 | Les API et les données ouvertes | | |
